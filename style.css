@@ -1,0 +1,45 @@
+header{
+    background-color: #1e3a5f;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+h2{
+    color: #1e3a5f;
+}
+
+body {
+    background-color: #f1f5f9;
+    font-family: sans-serif;
+    margin: 10px;
+}
+
+section{
+    background-color: white;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+footer{
+    background-color: #1e3a5f;
+    text-align: center;
+    padding: 20px;
+}
+
+footer h2, footer a, footer ul{
+    color: white;
+}
+
+footer a:hover {
+    color: orange;
+}
+
+.about {
+    background-color: #dbeafe;
+}
+
+img {
+    border-radius: 20%;
+}
