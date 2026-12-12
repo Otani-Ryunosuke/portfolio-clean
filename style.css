@@ -71,3 +71,21 @@ img {
 .project-card h3{
     color: navy;
 }
+
+@media (max-width: 600px) {
+    .profile-row {
+        flex-direction: column;
+    }
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+    header{
+        padding: 15px;
+    }
+    header h1{
+        font-size: 24px;
+    }
+    header img{
+        width: 150px;
+    }
+}
