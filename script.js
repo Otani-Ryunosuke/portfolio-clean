@@ -38,12 +38,41 @@ const countButton = document.getElementById("count-button");
 const resetButton = document.getElementById("reset-button");
 const clickDisplay = document.getElementById("click-display");
 
+function updateDisplay() {
+    clickDisplay.textContent = `${count}回`;
+}
+
 countButton.addEventListener("click", () => {
     count++;
-    clickDisplay.textContent = `${count}回`;
+    updateDisplay();
 });
 
 resetButton.addEventListener("click", () => {
     count = 0;
-    clickDisplay.textContent = `${count}回`;
+    updateDisplay();
 });
+
+const themeButton = document.getElementById("theme-button");
+
+themeButton.addEventListener("click", () => {
+    const isDark = document.body.classList.toggle("dark-mode");
+
+    themeButton.textContent = isDark ? "ライトモード" : "ダークモード";
+
+    // localStorageに現在のテーマを保存する
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+});
+
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "dark") {
+    // bodyにdark-modeクラスを追加する
+    document.body.classList.add("dark-mode");
+    // ボタンの文字をライトモードに変更する
+    themeButton.textContent = "ライトモード";
+} else {
+    // bodyからdark-modeクラスを削除する
+    document.body.classList.remove("dark-mode");
+    // ボタンの文字をダークモードに変更する
+    themeButton.textContent = "ダークモード";
+}

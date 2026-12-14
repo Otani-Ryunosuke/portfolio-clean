@@ -67,7 +67,6 @@ img {
     border-radius: 10px;
 }
 
-
 .project-card h3{
     color: navy;
 }
@@ -89,3 +88,21 @@ img {
         width: 150px;
     }
 }
+
+body.dark-mode {
+    background-color: #0f172a;
+    color: #ffffff;
+}
+
+.dark-mode header, .dark-mode footer, .dark-mode section {
+    background-color: #1e293b;
+}
+
+.dark-mode .about, .dark-mode .project-card {
+    background-color: #334155;
+}
+
+.dark-mode h2, .dark-mode .project-card h3 {
+    color: #f8fafc;
+}
+
