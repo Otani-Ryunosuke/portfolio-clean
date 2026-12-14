@@ -8,6 +8,18 @@
 </head>
 <body>
     <header>
+        <nav>
+            <button id="menu-button">☰ メニュー</button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="#about">自己紹介</a>
+                <a href="#skills">使用言語</a>
+                <a href="#hobbies">趣味</a>
+                <a href="#goals">目標</a>
+                <a href="#projects">開発実績</a>
+                <a href="#contact">関連リンク</a>
+            </div>
+        </nav>
         <h1 id="title">私のポートフォリオ</h1>
         <p>立命館大学 情報理工学部</p>
         <img src="photo.png" alt="プロフィール画像" width="200">
@@ -17,19 +29,19 @@
     <hr>
 
     <main>
-        <section class="about">
+        <section id="about" class="about">
             <h2>自己紹介</h2>
             <p>大学でVRや温冷覚に関する研究をしています。</p>
         </section>
         <div class="profile-row">
-            <section>
+            <section id="skills">
                 <h2>使用経験のある言語</h2>
                 <ul>
                     <li>Python</li>
                     <li>Java</li>
                 </ul>
             </section>
-            <section>
+            <section id="hobbies">
                 <h2>趣味</h2>
                 <ul>
                     <li>ゲーム</li>
@@ -37,11 +49,11 @@
                 </ul>
             </section>
         </div>
-        <section>
+        <section id="goals">
             <h2>今後の目標</h2>
             <p>Webアプリを自分で開発できるようになることです。</p>
         </section>
-        <section>
+        <section id="projects">
             <h2>開発実績</h2>
                 <div class="project-grid">
                     <div class="project-card">
@@ -74,7 +86,7 @@
         </section>
     </main>
     
-    <footer>
+    <footer id="contact">
         <h2>関連リンク</h2>  
         <ul>
             <li><a href="https://www.ritsumei.ac.jp" target="_blank" rel="noopener">立命館大学公式サイト</a></li>

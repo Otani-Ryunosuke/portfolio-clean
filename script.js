@@ -76,3 +76,18 @@ if (savedTheme === "dark") {
     // ボタンの文字をダークモードに変更する
     themeButton.textContent = "ダークモード";
 }
+
+const navLinks = document.getElementById("nav-links");
+const menuButton = document.getElementById("menu-button");
+
+menuButton.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+});
+
+const navItems = document.querySelectorAll(".nav-links a");
+
+for (const item of navItems) {
+    item.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+    });
+}
