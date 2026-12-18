@@ -1,26 +1,198 @@
-header{
-    background-color: #1e3a5f;
-    text-align: center;
-    color: white;
-    padding: 30px;
+:root {
+    /* 配色 */
+    --color-bg: #090e17;
+    --color-surface: #111827;
+    --color-accent: #2dd4bf;
+    --color-text: #f1f5f9;
+    --color-text-secondary: #94a3b8;
+    --color-border: #253247;
+
+    /* 余白 */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-section: 80px;
+
+    /* レイアウト */
+    --container-width: 1200px;
+    --radius: 12px;
 }
 
-h2{
-    color: #1e3a5f;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 body {
-    background-color: #f1f5f9;
-    font-family: sans-serif;
-    margin: 10px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0px;
 }
 
-section{
-    background-color: white;
-    padding: 20px;
-    margin: 20px;
-    border-radius: 10px;
+/* bodyにlight-modeクラスがついてる場合にCSSを上書き */
+body.light-mode {
+    --color-bg: #f8fafc;
+    --color-surface: #ffffff;
+    --color-accent: #0f766e;
+    --color-text: #0f172a;
+    --color-text-secondary: #475569;
+    --color-border: #cbd5e1;
 }
+
+/* 各セクションの横幅や左右の位置を統一 */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;/* 上下の余白は0、左右の余白は均等にして中央に揃える */
+    padding: 0 var(--space-lg);
+}
+
+/* ヘッダー全体の設定を追加 */
+.site-header {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;/* ヘッダーを上端（top: 0）に固定 */
+    top: 0;
+    z-index: 100;/* 要素同士が重なった時にz-indexが大きい要素が手前に表示される */
+}
+
+.header-inner {
+    display: flex;
+
+    /* ここから自分で実装 */
+    justify-content: space-between;/* 左右に要素を配置 */
+    align-items: center;/* 上下の位置を揃える */
+    gap: var(--space-lg);/* ヘッダー内の要素の間隔を設定 */
+    min-height: 72px;/* ヘッダーの最低高さを設定 */
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-text);
+    text-decoration: none;/* リンクの下線を消す */
+}
+
+.logo span {/* logoクラスを持つ要素の内側にあるspan要素 */
+    color: var(--color-accent);
+}
+
+.nav-links{/* ヘッダー内のナビゲーションリンクの設定 */
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.nav-links a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;/*色の変化をなめらかにする*/
+}
+
+.nav-links a:hover {/* マウスを乗せた時（a:hover）に色を変更する */
+    color: var(--color-accent);
+}
+
+.header-actions{
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.btn {
+    display: inline-flex;/* 内容に応じた幅で配置 */
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;/* マウスカーソルを指の形に変更 */
+    font-family: inherit;/* 親要素のフォント設定を引き継ぐ */
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.btn-primary{
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    border: 1px solid var(--color-accent);
+}
+
+.btn-outline{
+    background-color: transparent;
+    color:var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.btn-outline:hover{
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+}
+
+.hero{
+    padding: var(--space-section) 0px;/* 2個なら上下と左右，4個なら上右下左の順番*/
+}
+
+.hero-inner{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;/* 最初と最後の要素を両端に配置・残りは均等*/
+    gap: var(--space-2xl);
+}
+
+.hero-content{
+    flex: 1;
+}
+
+.hero-greeting{
+    color:var(--color-accent);
+    font-weight: 600;
+
+}
+
+.hero-content h1{
+    font-size: 48px;
+    margin: 0;
+}
+
+.hero-role{
+    font-size: 20px;
+    color: var(--color-text-secondary);
+}
+
+.hero-description{
+    color: var(--color-text-secondary);
+    max-width: 600px;
+}
+
+.hero-actions{
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.hero-image img{
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    object-fit: cover;/* アスペクト比を保ちながら表示領域全体を埋める*/
+    border: 2px solid var(--color-accent);
+}
+
+
+
+
+
 
 footer{
     background-color: #1e3a5f;
@@ -38,10 +210,6 @@ footer a:hover {
 
 .about {
     background-color: #dbeafe;
-}
-
-img {
-    border-radius: 20%;
 }
 
 .profile-row{
@@ -71,22 +239,6 @@ img {
     color: navy;
 }
 
-.nav-links{
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.nav-links a{
-    color: white;
-    text-decoration: none;
-}
-
-.nav-links a:hover{
-    color: orange;
-}
-
 #menu-button {
     display: none;
 }
@@ -95,47 +247,69 @@ html {
     scroll-behavior: smooth;
 }
 
-@media (max-width: 600px) {
-    .profile-row {
-        flex-direction: column;
+@media (max-width: 768px) {/* レイアウトを切り替える境界（ブレークポイント）*/
+    .container{
+        padding: 0 var(--space-md);
     }
+    .hero{
+        padding: var(--space-2xl) 0;
+    }
+    .hero-inner {
+        flex-direction: column;/* 縦並び（row:横並び）*/
+        text-align: center;
+        gap: var(--space-xl);
+    }
+
+    .hero-content h1{
+        font-size: 32px;
+    }
+
+    .hero-role{
+        font-size: 16px;
+    }
+
+    .hero-actions{
+        justify-content: center;
+        flex-wrap: wrap;/* 要素が横幅に収まりきらない場合に、次の行へ折り返す */
+    }
+
+    .hero-image img{
+        width: 180px;
+        height: 180px;
+    }
+
+    #menu-button {
+        display: inline-flex;  
+    }
+
+    /* 本来の位置を基準に要素を移動↓
+    ・移動しても本来の一のスペースが残る
+    ・absoluteで配置する際の基準を作成 */
+    .header-inner {
+        position: relative;
+    }
+
+    /* relative：座標の基準点　absolute：その基準点からの相対位置 */
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        background-color: var(--color-surface);
+        padding: var(--space-lg);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .nav-links.open {
+        display: flex; 
+    }
+
     .project-grid {
         grid-template-columns: 1fr;
     }
-    header{
-        padding: 15px;
-    }
-    header h1{
-        font-size: 24px;
-    }
-    header img{
-        width: 150px;
-    }
-    #menu-button {
-        display: block;  
-    }
-    .nav-links {
-        display: none;  
-        flex-direction: column;
-    }
-    .nav-links.open {
-    display: flex;
-}
-}
-
-body.dark-mode {
-    background-color: #0f172a;
-    color: #ffffff;
-}
-
-.dark-mode header, .dark-mode footer, .dark-mode section {
-    background-color: #1e293b;
-}
-
-.dark-mode .about, .dark-mode .project-card {
-    background-color: #334155;
-}
-
-.dark-mode h2, .dark-mode .project-card h3 {
-    color: #f8fafc;
 }

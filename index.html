@@ -7,27 +7,87 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
-    <header>
-        <nav>
-            <button id="menu-button">☰ メニュー</button>
+    <header class="site-header">
+        <!-- スペースで区切ることで１つの要素に複数のクラスを指定 -->
+        <div class="container header-inner">  
 
-            <div class="nav-links" id="nav-links">
-                <a href="#about">自己紹介</a>
-                <a href="#skills">使用言語</a>
-                <a href="#hobbies">趣味</a>
-                <a href="#goals">目標</a>
-                <a href="#projects">開発実績</a>
-                <a href="#contact">関連リンク</a>
+            <!-- span:文章の一部分などを個別に装飾 -->
+            <a href="#home" class="logo">
+                RYUNOSUKE<span>.</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#research">Research</a>
+            </nav>
+
+            <div class="header-actions">
+                <button id="theme-button" class="btn btn-outline" type="button">
+                    ライトモード
+                </button>
+
+                <!--スクリーンリーダーなどを利用するにも操作内容が伝わるように設定-->
+                <button id="menu-button" class="btn btn-outline" type="button"
+                        aria-label="メニューを開く"
+                        aria-expanded="false"
+                        aria-controls="nav-links">
+                    ☰
+                </button>
             </div>
-        </nav>
-        <h1 id="title">私のポートフォリオ</h1>
-        <p>立命館大学 情報理工学部</p>
-        <img src="assets/images/profile.jpg" alt="プロフィール画像" width="200">
-        <button id="theme-button">ダークモード</button>
+        </div>
     </header>
+
+
+
+
     <hr>
 
     <main>
+        <section id="home" class="hero">
+            <div class="container hero-inner">
+
+                <div class="hero-content">
+                    <p class="hero-greeting">Hello, I'm</p>
+
+                    <h1>Ryunosuke Otani</h1>
+
+                    <p class="hero-role">
+                        Information Science Student
+                    </p>
+
+                    <p class="hero-description">
+                        立命館大学情報理工学部に所属し、
+                        XR環境における温冷覚の研究に取り組んでいます。
+                        現在はWeb開発を学び、
+                        フルスタックエンジニアを目指しています。
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">
+                            View Projects
+                        </a>
+
+                        <a href="https://github.com/Otani-Ryunosuke"
+                        class="btn btn-outline"
+                        target="_blank"
+                        rel="noopener">
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <img src="assets/images/profile.jpg"
+                        alt="大谷龍之介のプロフィール写真">
+                </div>
+
+            </div>
+        </section>
+
+
+
         <section id="about" class="about">
             <h2>自己紹介</h2>
             <p>大学でVRや温冷覚に関する研究をしています。</p>
