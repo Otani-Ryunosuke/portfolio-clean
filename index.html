@@ -6,6 +6,11 @@
     <title>ポートフォリオ</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
+
+<!--　タグにつける属性　何かに名前をつける時に使う
+id:特定の要素を識別。１ページに１つだけ。🟰個人の名前
+class:複数の要素をグループ化。１ページに複数使用可能🟰所属グループ名 -->
+
 <body>
     <header class="site-header">
         <!-- スペースで区切ることで１つの要素に複数のクラスを指定 -->
@@ -87,27 +92,110 @@
         </section>
 
 
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-card">
+                    <div class="about-text">
+                        <p>
+                        立命館大学情報理工学部に所属し、
+                        XR環境における温冷覚の知覚について
+                        研究しています。
+                        </p>
+                        <p>
+                        現在はWeb開発や情報技術の基礎を学習し、
+                        フロントエンドからバックエンドまで
+                        幅広く対応できるエンジニアを目指しています。
+                        </p>
+                    </div>
 
-        <section id="about" class="about">
-            <h2>自己紹介</h2>
-            <p>大学でVRや温冷覚に関する研究をしています。</p>
+                    <dl class="about-details"><!--説明リスト-->
+                        <div class="about-detail">
+                            <dt>Education</dt><!--項目名-->
+                            <dd>立命館大学 情報理工学部</dd><!--説明・内容-->
+                        </div>
+                        <div class="about-detail">
+                            <dt>Research</dt>
+                            <dd>XR・温冷覚・温度錯覚</dd>
+                        </div>
+                        <div class="about-detail"> 
+                            <dt>Goal</dt>
+                            <dd>フルスタック開発</dd>
+                        </div>
+                    </dl>
+                 </div>
+            </div>
         </section>
-        <div class="profile-row">
-            <section id="skills">
-                <h2>使用経験のある言語</h2>
-                <ul>
-                    <li>Python</li>
-                    <li>Java</li>
-                </ul>
-            </section>
-            <section id="hobbies">
-                <h2>趣味</h2>
-                <ul>
-                    <li>ゲーム</li>
-                    <li>旅行</li>
-                </ul>
-            </section>
-        </div>
+
+        <section id="skills" class="section">
+            <div class="container">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="skill-grid">
+                    <!-- HTMLにつけるタグ
+                         div:特定の意味を持たないグループ
+                         section:テーマごとに分けられたまとまり
+                         article:それ単体でも意味が成立する独立したコンテンツ -->
+                    <article class="skill-card">
+                        <h3>Web Development</h3>
+
+                        <div class="skill-tags">
+                            <span class="skill-tag">HTML</span>
+                            <span class="skill-tag">CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                        </div>
+
+                        <p>
+                            ポートフォリオの制作を通じてWeb開発を学習しています。
+                        </p>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>Programming</h3>
+
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">JavaScript</span>
+                        </div>
+
+                        <p>
+                            大学の授業で学び、コードの生成・解読が可能です。
+                        </p>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>XR & Data Analysis</h3>
+
+                        <div class="skill-tags">
+                            <span class="skill-tag">Unity</span>
+                            <span class="skill-tag">R</span>
+                        </div>
+
+                        <p>
+                            実験環境の構築・研究データの分析を行っています。
+                        </p>
+                    </article>
+
+                    <article class="skill-card">
+                        <h3>Development Tools</h3>
+
+                        <div class="skill-tags">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">GitHub</span>
+                            <span class="skill-tag">VS Code</span>
+                        </div>
+
+                        <p>
+                            個人開発や研究室HPの更新などを行っています。
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+
         <section id="goals">
             <h2>今後の目標</h2>
             <p>Webアプリを自分で開発できるようになることです。</p>
