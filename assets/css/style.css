@@ -242,7 +242,7 @@ body.light-mode {
 }
 
 .about-detail{
-    border-top: 1px solid var(--color-accent);
+    border-top: 1px solid var(--color-border);
     padding-top:var(--space-md) ;
 }
 
@@ -281,7 +281,7 @@ body.light-mode {
 }
 
 .skill-card h3{
-    font-size: 24px;
+    font-size: 20px;
     color: var(--color-text);
     margin-top: 0;
 }
@@ -300,9 +300,9 @@ body.light-mode {
 
 .skill-tag{
     display: inline-block;
-    /*block:横並びにできず改行される。箱として捉えるため幅の変更は可能
-      inline:改行されない。箱として捉えずただ横に並べるだけなので幅の変更が不可能
-      inline-block:改行されない。箱として捉えるためそれぞれ幅の指定が可能*/
+    /*block:通常のレイアウトでは改行され、幅・高さを指定できる。
+      inline:文章のように並び、通常のspanなどでは幅・高さを直接指定できない。
+      inline-block:文章のように並びながら、幅・高さを指定できる。*/
     padding: var(--space-xs) 12px;
     font-size: 13px;
     font-weight: 500;
@@ -332,17 +332,74 @@ footer a:hover {
 .project-grid{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    gap: var(--space-lg);
 }
 
-.project-card{
-    background-color: #f1f5f9;
-    padding: 20px;
-    border-radius: 10px;
+.project-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: var(--space-lg);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;/*並び順を縦にする*/
+    gap: var(--space-md);
+    transition: transform 0.2s ease,
+                border-color 0.2s ease;
 }
 
-.project-card h3{
-    color: navy;
+.project-card:hover{
+    transform: translateY(-4px);/*右・下を正として移動*/
+    border-color: var(--color-accent);
+}
+
+.project-card h3 {
+    font-size: 20px;
+    color: var(--color-text);
+    margin: 0;
+}
+
+.project-card p {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    margin: 0;
+}
+
+.project-status{
+    background-color: var(--color-border);
+    color: var(--color-accent);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    /*個別の子要素の配置を指定→開発状況のラベルを設定*/
+    align-self: flex-start;
+}
+
+.project-tags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.project-tag{
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+}
+
+.project-link{
+    color: var(--color-accent);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;/*下線なし*/
+    align-self: flex-start;
+}
+
+.project-link:hover{
+    text-decoration: underline;
 }
 
 #menu-button {
@@ -351,6 +408,22 @@ footer a:hover {
 
 html {
     scroll-behavior: smooth;
+    /*スクロール先の基準位置を、画面上端から指定した距離だけ下にずらすプロパティ*/
+    scroll-padding-top: 40px;
+}
+
+.project-filters{
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    padding-bottom: var(--space-xl);
+}
+
+/*filter-button activeの両方のクラスを持っている場合に適用*/
+.filter-button.active{
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    border-color: var(--color-accent);
 }
 
 
@@ -441,10 +514,6 @@ html {
     .skill-card{
         padding: 16px;
     }
-
-
-
-
 
     .project-grid {
         grid-template-columns: 1fr;

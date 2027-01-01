@@ -44,11 +44,6 @@ class:複数の要素をグループ化。１ページに複数使用可能🟰�
         </div>
     </header>
 
-
-
-
-    <hr>
-
     <main>
         <section id="home" class="hero">
             <div class="container hero-inner">
@@ -154,8 +149,7 @@ class:複数の要素をグループ化。１ページに複数使用可能🟰�
 
                         <div class="skill-tags">
                             <span class="skill-tag">Python</span>
-                            <span class="skill-tag">TypeScript</span>
-                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">Java</span>
                         </div>
 
                         <p>
@@ -196,35 +190,33 @@ class:複数の要素をグループ化。１ページに複数使用可能🟰�
 
 
 
-        <section id="goals">
-            <h2>今後の目標</h2>
-            <p>Webアプリを自分で開発できるようになることです。</p>
-        </section>
-        <section id="projects">
-            <h2>開発実績</h2>
-                <div class="project-grid">
-                    <div class="project-card">
-                        <h3>ポートフォリオサイト</h3>
-                        <p>HTML・CSS</p>
-                        <p>制作中</p>
-                    </div>
-                    <div class="project-card">
-                        <h3>タスク管理アプリ</h3>
-                            <p>TypeScript・React</p>
-                            <p>開発予定</p>
-                    </div>
-                    <div class="project-card">
-                        <h3>収支管理アプリ</h3>
-                        <p>データベース・SQL</p>
-                        <p>開発予定</p>
-                    </div>
-                    <div class="project-card">
-                        <h3>研究データ分析システム</h3>
-                        <p>Python・画像処理</p>
-                        <p>開発予定</p>
-                    </div>
+        <section id="projects" class="section">
+            <div class="container">
+                <h2 class="section-title">Projects</h2>
+
+                <!--data--から始まる属性はカスタム属性＝HTML要素に独自のデータを持たせる-->
+                <div class="project-filters">
+                    <button type="button" class="btn btn-outline filter-button active"
+                            data-filter="all">
+                        すべて
+                    </button>
+
+                    <button type="button" class="btn btn-outline filter-button"
+                            data-filter="制作中">
+                        制作中
+                    </button>
+
+                    <button type="button" class="btn btn-outline filter-button"
+                            data-filter="開発予定">
+                        開発予定
+                    </button>
                 </div>
-        </section>
+
+                <!--開発実績カードの表示領域→最初は空-->
+                <div class="project-grid" id="project-grid">
+                </div>
+            </div>
+</section>
     </main>
     
     <footer id="contact">
